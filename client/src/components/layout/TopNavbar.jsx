@@ -1,5 +1,5 @@
 import { FiMenu } from 'react-icons/fi'
-import { useAuth } from '../../../auth/AuthProvider'
+import { useAuth } from '../../auth/AuthProvider'
 
 export default function TopNavbar({ onMenuClick }) {
   const { user, logout } = useAuth()

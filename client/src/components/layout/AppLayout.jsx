@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Sidebar from './Sidebar'
 import TopNavbar from './TopNavbar'
-import { useAuth } from '../../../auth/AuthProvider'
+import { useAuth } from '../../auth/AuthProvider'
 
 export default function AppLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false)

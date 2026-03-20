@@ -122,7 +122,7 @@ const seedSampleData = asyncHandler(async (req, res) => {
 
   const createdProduction = await Production.insertMany(productionWithDates)
   const createdSales = await Sales.insertMany(SEEDED.sales)
-  const createdEmployees = await Employee.insertMany(SEEDDED.employees)
+  const createdEmployees = await Employee.insertMany(SEEDED.employees)
 
   return res.status(201).json({
     success: true,
