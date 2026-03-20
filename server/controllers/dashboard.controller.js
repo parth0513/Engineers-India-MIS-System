@@ -20,12 +20,28 @@ const getDashboardSummary = asyncHandler(async (req, res) => {
   ])
   const totalSalesRevenue = salesAgg?.[0]?.total || 0
 
+  // "Active orders" for dashboard widgets.
+  // Adjust this list to change which order statuses are treated as active.
+  const activeStatuses = ['pending', 'processing', 'shipped']
+  const activeOrdersCount = await Sales.countDocuments({
+    orderStatus: { $in: activeStatuses }
+  })
+
+  const activeOrders = await Sales.find({
+    orderStatus: { $in: activeStatuses }
+  })
+    .sort({ createdAt: -1 })
+    .limit(10)
+    .select('orderId clientName product quantity totalAmount orderStatus createdAt')
+
   return res.json({
     success: true,
     data: {
       totalInventoryCount,
       totalProductionToday,
       totalSalesRevenue,
+      activeOrdersCount,
+      activeOrders,
       productionTodayRange: { start, end }
     }
   })

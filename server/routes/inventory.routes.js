@@ -1,4 +1,5 @@
 const express = require('express')
+const { authenticateJWT, authorizeRoles } = require('../middleware/auth.middleware')
 const {
   addItem,
   getAllItems,
@@ -9,16 +10,21 @@ const {
 const router = express.Router()
 
 // POST /api/inventory -> add item
-router.post('/', addItem)
+router.post('/', authenticateJWT, authorizeRoles(['admin', 'manager']), addItem)
 
 // GET /api/inventory -> get all items
-router.get('/', getAllItems)
+router.get('/', authenticateJWT, authorizeRoles(['admin', 'manager']), getAllItems)
 
 // PATCH /api/inventory/:id/quantity -> update quantity
-router.patch('/:id/quantity', updateQuantity)
+router.patch(
+  '/:id/quantity',
+  authenticateJWT,
+  authorizeRoles(['admin', 'manager']),
+  updateQuantity
+)
 
 // DELETE /api/inventory/:id -> delete item
-router.delete('/:id', deleteItem)
+router.delete('/:id', authenticateJWT, authorizeRoles(['admin']), deleteItem)
 
 module.exports = router
 

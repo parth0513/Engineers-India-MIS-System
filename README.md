@@ -53,6 +53,31 @@ Client-only:
 - `npm run dev --prefix client`
 
 ## Verify
-- Backend health endpoint: `GET http://localhost:5000/api/health`
-- Frontend should show the health response on the home page.
+- Start the app:
+  - `npm run dev`
+
+- Seed sample data (dev only):
+  - `POST http://localhost:5000/api/dev/seed` with body `{"reset": true}`
+
+- Login (seeded admin user):
+  - `POST http://localhost:5000/api/auth/login`
+  - Body: `{"email":"admin@engineersindia.com","password":"Admin12345"}`
+  - Response contains `data.token`
+
+- Use the token to call protected APIs:
+  - Add header `Authorization: Bearer <token>`
+
+- Backend endpoints to verify:
+  - `GET http://localhost:5000/api/dashboard` (admin/manager)
+  - `GET http://localhost:5000/api/inventory` (admin/manager)
+  - `POST http://localhost:5000/api/production` (admin/manager)
+  - `GET http://localhost:5000/api/production?from=YYYY-MM-DD&to=YYYY-MM-DD`
+  - `POST http://localhost:5000/api/sales` (admin/manager)
+  - `PATCH http://localhost:5000/api/sales/:id/status`
+  - `GET http://localhost:5000/api/employees` (admin only)
+
+- Frontend:
+  - Login at `http://localhost:5173/login`
+  - Dashboard shows metric cards + Chart.js charts
+  - Navigation: Dashboard, Inventory, Production, Sales, Employees (Employees only for Admin)
 

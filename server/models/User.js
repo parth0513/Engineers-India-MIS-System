@@ -1,4 +1,4 @@
-const crypto = require('crypto')
+const bcrypt = require('bcrypt')
 const mongoose = require('mongoose')
 
 const UserSchema = new mongoose.Schema(
@@ -15,7 +15,7 @@ const UserSchema = new mongoose.Schema(
         message: (props) => `${props.value} is not a valid email`
       }
     },
-    // Stored as a salted hash (see pre('save'))
+    // Stored as a bcrypt hash (see pre('save'))
     password: { type: String, required: true, minlength: 8, select: false },
     role: {
       type: String,
@@ -26,28 +26,21 @@ const UserSchema = new mongoose.Schema(
   { timestamps: true }
 )
 
-UserSchema.pre('save', function (next) {
-  const user = this
+UserSchema.pre('save', async function preSave(next) {
+  try {
+    // Only hash when the password is new/changed.
+    if (!this.isModified('password')) return next()
 
-  // Only hash when the password is new/changed.
-  if (!user.isModified('password')) return next()
-
-  const salt = crypto.randomBytes(16).toString('hex')
-  const hash = crypto
-    .scryptSync(user.password, salt, 64, 16384, 8, 'sha256')
-    .toString('hex')
-
-  // Replace plaintext password with a compact "salt:hash" representation.
-  user.password = `${salt}:${hash}`
-  return next()
+    const saltRounds = 10
+    this.password = await bcrypt.hash(this.password, saltRounds)
+    return next()
+  } catch (err) {
+    return next(err)
+  }
 })
 
-UserSchema.methods.verifyPassword = function verifyPassword(plaintext) {
-  const [salt, storedHash] = this.password.split(':')
-  const hash = crypto
-    .scryptSync(plaintext, salt, 64, 16384, 8, 'sha256')
-    .toString('hex')
-  return storedHash === hash
+UserSchema.methods.verifyPassword = async function verifyPassword(plaintext) {
+  return bcrypt.compare(plaintext, this.password)
 }
 
 module.exports = mongoose.model('User', UserSchema)

@@ -1,4 +1,5 @@
 const express = require('express')
+const { authenticateJWT, authorizeRoles } = require('../middleware/auth.middleware')
 const {
   addEmployee,
   getEmployees,
@@ -8,13 +9,13 @@ const {
 const router = express.Router()
 
 // POST /api/employees
-router.post('/', addEmployee)
+router.post('/', authenticateJWT, authorizeRoles(['admin']), addEmployee)
 
 // GET /api/employees
-router.get('/', getEmployees)
+router.get('/', authenticateJWT, authorizeRoles(['admin']), getEmployees)
 
 // PATCH /api/employees/:id/attendance
-router.patch('/:id/attendance', updateAttendance)
+router.patch('/:id/attendance', authenticateJWT, authorizeRoles(['admin']), updateAttendance)
 
 module.exports = router
 

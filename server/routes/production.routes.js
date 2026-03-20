@@ -1,4 +1,5 @@
 const express = require('express')
+const { authenticateJWT, authorizeRoles } = require('../middleware/auth.middleware')
 const {
   addProductionRecord,
   getProductionData
@@ -7,10 +8,10 @@ const {
 const router = express.Router()
 
 // POST /api/production
-router.post('/', addProductionRecord)
+router.post('/', authenticateJWT, authorizeRoles(['admin', 'manager']), addProductionRecord)
 
 // GET /api/production?from=YYYY-MM-DD&to=YYYY-MM-DD
-router.get('/', getProductionData)
+router.get('/', authenticateJWT, authorizeRoles(['admin', 'manager']), getProductionData)
 
 module.exports = router
 

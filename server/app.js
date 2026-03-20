@@ -2,6 +2,7 @@ const express = require('express')
 const cors = require('cors')
 
 const healthRoutes = require('./routes/health.routes')
+const authRoutes = require('./routes/auth.routes')
 const inventoryRoutes = require('./routes/inventory.routes')
 const productionRoutes = require('./routes/production.routes')
 const salesRoutes = require('./routes/sales.routes')
@@ -22,6 +23,7 @@ app.use(express.json())
 
 // API routes
 app.use('/api', healthRoutes)
+app.use('/api/auth', authRoutes)
 app.use('/api/inventory', inventoryRoutes)
 app.use('/api/production', productionRoutes)
 app.use('/api/sales', salesRoutes)

@@ -104,7 +104,8 @@ const seedSampleData = asyncHandler(async (req, res) => {
     ])
   }
 
-  const createdUsers = await User.insertMany(SEEDED.users)
+  // Use `create` to ensure password hashing middleware runs.
+  const createdUsers = await Promise.all(SEEDED.users.map((u) => User.create(u)))
 
   const createdInventory = await Inventory.insertMany(
     SEEDED.inventory.map((x) => ({
