@@ -1,0 +1,13 @@
+{
+  "name": "engineers-india-mis-system",
+  "private": true,
+  "version": "0.1.0",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "concurrently -n server,client -c red,blue \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "start": "concurrently -n server,client -c red,blue \"npm run start --prefix server\" \"npm run start --prefix client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
